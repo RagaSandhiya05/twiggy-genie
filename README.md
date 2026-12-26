@@ -10,6 +10,46 @@ Its key differentiator is that critical commerce rules are enforced by the backe
 
 > **Safety first:** Dietary and allergen filters are best-effort checks against the available dataset, not guarantees against cross-contamination. Always verify allergen information directly with the restaurant. Orders require an order preview and explicit confirmation before placement.
 
+
+<p align="center">
+  <a href="https://twiggy-genie-hvqd.vercel.app">
+    <img src="https://img.shields.io/badge/Live%20Demo-Explore-F97316?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo">
+  </a>
+</p>
+
+
+---
+
+## 📑 Table of Contents
+
+- [✨ Features](#-features)
+  - [🍕 Smart Food Discovery](#-smart-food-discovery)
+  - [🤖 AI-Powered Genie](#-ai-powered-genie)
+  - [🛒 Secure Commerce Workflow](#-secure-commerce-workflow)
+  - [👤 User Management](#-user-management)
+  - [🛠️ Admin Management](#️-admin-management)
+  - [🎨 Web Application](#-web-application)
+- [🏗️ Architecture](#️-architecture)
+- [📁 Project Structure](#-project-structure)
+- [🚀 Getting Started](#-getting-started)
+  - [Prerequisites](#prerequisites)
+  - [1. Clone the repository](#1-clone-the-repository)
+  - [2. Configure environment variables](#2-configure-environment-variables)
+  - [3. Set up the backend](#3-set-up-the-backend)
+  - [4. Set up the frontend](#4-set-up-the-frontend)
+- [🔌 API Overview](#-api-overview)
+- [🧠 Gemini AI Configuration](#-gemini-ai-configuration)
+- [🔗 Model Context Protocol (MCP)](#-model-context-protocol-mcp)
+- [🔐 Admin Provisioning](#-admin-provisioning)
+- [🐳 Docker Compose](#-docker-compose)
+- [🧪 Testing](#-testing)
+- [⚙️ Environment Variables](#️-environment-variables)
+- [📸 Food Photography](#-food-photography)
+- [⚠️ Limitations](#️-limitations)
+- [🌱 Future Scope](#-future-scope)
+- [👩‍💻 Project](#project)
+
+
 ---
 
 ## ✨ Features
@@ -69,22 +109,11 @@ Its key differentiator is that critical commerce rules are enforced by the backe
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    U[User] --> WEB[Next.js Web App]
-    CLIENT[Claude / Cursor] --> MCP[Authenticated MCP Server]
 
-    WEB -->|REST / SSE| API[FastAPI Backend]
-    API --> CORE[Commerce Core]
+<p align = center>
+<img width="2172" height="724" alt="Modern AI Commerce Architecture Flowchart" src="https://github.com/user-attachments/assets/411894f1-7d0f-480f-80c1-03c89ee490e3" />
+</p>
 
-    GENIE[Gemini AI Genie] -->|Function Calling| CORE
-    CORE -->|Authenticated Tool Calls| MCP
-    MCP --> CORE
-
-    CORE --> DB[(SQLite / PostgreSQL)]
-    DATA[Restaurant & Dish Dataset] --> API
-    API --> DB
-```
 
 ### Technology Stack
 
@@ -109,39 +138,84 @@ flowchart LR
 twiggy-genie/
 │
 ├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── core/
-│   │   ├── ...
-│   ├── scripts/
-│   │   └── create_admin.py
-│   ├── tests/
 │   ├── alembic/
-│   ├── requirements.txt
-│   └── Dockerfile
+│   │   ├── versions/
+│   │   │   └── 0001_initial_schema.py
+│   │   ├── env.py
+│   │   └── script.py.mako
+│   │
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── core.py
+│   │   ├── genie.py
+│   │   ├── main.py
+│   │   └── mcp_server.py
+│   │
+│   ├── scripts/
+│   │   ├── create_admin.py
+│   │   └── evaluate.py
+│   │
+│   ├── tests/
+│   │   ├── test_api.py
+│   │   ├── test_core.py
+│   │   ├── test_genie.py
+│   │   └── test_mcp.py
+│   │
+│   ├── Dockerfile
+│   ├── alembic.ini
+│   └── requirements.txt
+│
+├── dataset/
+│   ├── README.md
+│   ├── dishes.json
+│   ├── intents.json
+│   └── restaurants.json
+│
+├── docs/
+│   ├── EVALUATION.md
+│   ├── IMAGE_ATTRIBUTION.md
+│   └── MCP_SETUP.md
 │
 ├── frontend/
 │   ├── app/
-│   ├── components/
+│   │   ├── admin/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── checkout/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── orders/
+│   │   │   ├── [id]/
+│   │   │   │   └── page.tsx
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── profile/
+│   │   │   └── page.tsx
+│   │   │
+│   │   ├── browse.tsx
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   │
 │   ├── lib/
-│   ├── public/
+│   │   ├── Photo.tsx
+│   │   └── images.ts
+│   │
+│   ├── Dockerfile
+│   ├── next-env.d.ts
+│   ├── next.config.mjs
+│   ├── package-lock.json
 │   ├── package.json
-│   └── Dockerfile
+│   ├── postcss.config.mjs
+│   ├── tsconfig.json
+│   └── tsconfig.tsbuildinfo
 │
-├── dataset/
-│   ├── restaurants/
-│   ├── dishes/
-│   └── sample_intents/
-│
-├── docs/
-│   ├── MCP_SETUP.md
-│   ├── IMAGE_ATTRIBUTION.md
-│   └── ...
-│
+├── .dockerignore
 ├── .env.example
 ├── .gitignore
-├── docker-compose.yml
-└── README.md
+├── PROJECT_STATUS.md
+├── README.md
+└── docker-compose.yml
 ```
 
 ---
@@ -514,6 +588,7 @@ Potential extensions include:
 
 ---
 
+<a id="project"></a>
 ## 👩‍💻 Project
 
 **Twiggy Genie — An MCP-powered AI food-ordering agent that turns natural-language requests into secure, personalized food-ordering workflows.**

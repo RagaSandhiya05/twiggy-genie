@@ -1,0 +1,525 @@
+# 🍽️ Twiggy Genie
+
+### An MCP-Powered AI Food Ordering Agent
+
+**Twiggy Genie** is an AI-assisted food discovery and ordering platform that transforms natural-language conversations into actionable food-ordering workflows.
+
+Users can explore restaurants, discover dishes, manage carts, and place orders through a web interface or Genie, the integrated AI assistant. Powered by **Gemini function calling** and an authenticated **Model Context Protocol (MCP) server**, Twiggy Genie can also connect with AI clients such as Claude and Cursor.
+
+Its key differentiator is that critical commerce rules are enforced by the backend—not left to the AI model. Dietary and allergen checks, cart validation, order previews, and explicit confirmation requirements are handled through server-side logic.
+
+> **Safety first:** Dietary and allergen filters are best-effort checks against the available dataset, not guarantees against cross-contamination. Always verify allergen information directly with the restaurant. Orders require an order preview and explicit confirmation before placement.
+
+---
+
+## ✨ Features
+
+### 🍕 Smart Food Discovery
+- Explore a dataset of **120 restaurants and 3,000 dishes**.
+- Search restaurants and dishes.
+- Filter by city, cuisine, rating, price, delivery time, dietary preferences, and allergens.
+- Browse restaurant menus with dish-level information.
+- Receive personalized food recommendations.
+
+### 🤖 AI-Powered Genie
+- Natural-language food discovery and ordering.
+- Gemini-powered function calling.
+- MCP-based access to authenticated commerce operations.
+- Eight MCP tools for restaurant discovery, menus, carts, and order workflows.
+- Persistent conversations and chat history.
+- Server-side tool execution and order-confirmation safeguards.
+- Protection against prompt injection from untrusted restaurant text.
+
+### 🛒 Secure Commerce Workflow
+- Add, update, and remove cart items.
+- One restaurant per cart.
+- Automatic tax and delivery-fee calculations.
+- Order preview before placement.
+- Time-limited order confirmation.
+- Additional confirmation for high-value orders.
+- Order history, cancellation, and status tracking.
+- Simulated delivery status progression.
+
+### 👤 User Management
+- Email/password registration and login.
+- JWT authentication and token revocation on logout.
+- Personalized dietary preferences.
+- Saved delivery addresses.
+- Default address selection.
+- Checkout address snapshots stored with orders.
+
+### 🛠️ Admin Management
+- Explicit administrator provisioning.
+- Role-based authorization.
+- Admin dashboard and overview.
+- Restaurant and menu management.
+- Order listing and status management.
+
+### 🎨 Web Application
+- Responsive Next.js interface.
+- Restaurant browsing and menu discovery.
+- Integrated AI chat experience.
+- Cart and checkout pages.
+- Order history and tracking.
+- Profile and address management.
+- Admin dashboard.
+- Food photography with graceful fallback behavior.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    U[User] --> WEB[Next.js Web App]
+    CLIENT[Claude / Cursor] --> MCP[Authenticated MCP Server]
+
+    WEB -->|REST / SSE| API[FastAPI Backend]
+    API --> CORE[Commerce Core]
+
+    GENIE[Gemini AI Genie] -->|Function Calling| CORE
+    CORE -->|Authenticated Tool Calls| MCP
+    MCP --> CORE
+
+    CORE --> DB[(SQLite / PostgreSQL)]
+    DATA[Restaurant & Dish Dataset] --> API
+    API --> DB
+```
+
+### Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Backend | Python, FastAPI |
+| Database | SQLite, PostgreSQL configuration |
+| ORM & Migrations | SQLAlchemy, Alembic |
+| AI Integration | Google Gemini API, Function Calling |
+| Agent Communication | Model Context Protocol (MCP) |
+| Authentication | JWT |
+| Frontend Styling | CSS, Tailwind-based utility classes |
+| Deployment | Docker, Docker Compose |
+| Testing | Pytest |
+
+---
+
+## 📁 Project Structure
+
+```text
+twiggy-genie/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── core/
+│   │   ├── ...
+│   ├── scripts/
+│   │   └── create_admin.py
+│   ├── tests/
+│   ├── alembic/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+│
+├── dataset/
+│   ├── restaurants/
+│   ├── dishes/
+│   └── sample_intents/
+│
+├── docs/
+│   ├── MCP_SETUP.md
+│   ├── IMAGE_ATTRIBUTION.md
+│   └── ...
+│
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.12+
+- Node.js 22+
+- npm
+- Git
+- A Google Gemini API key for AI-powered chat
+
+SQLite is sufficient for local development. PostgreSQL is available through the Docker Compose configuration.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/twiggy-genie.git
+cd twiggy-genie
+```
+
+### 2. Configure environment variables
+
+Create your local environment file:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Update the configuration:
+
+```env
+JWT_SECRET=your-strong-random-secret
+DATABASE_URL=sqlite:///twiggy.db
+
+GEMINI_API_KEY=your-gemini-api-key
+AI_MODEL=gemini-2.5-flash
+
+MCP_PUBLIC_URL=http://127.0.0.1:8000/mcp
+API_URL=http://127.0.0.1:8000
+
+SIMULATOR_INTERVAL_SECONDS=15
+DELIVERY_AVERAGE_SPEED_KMPH=20
+ORDER_CONFIRMATION_TTL_SECONDS=300
+
+ENABLE_EVAL_TOKEN=false
+
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your-strong-admin-password
+```
+
+Generate a JWT secret:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Keep `.env` private. Never commit API keys, passwords, or signing secrets to GitHub.
+
+**Database note:** The SQLite URL above is an example for a fresh local setup. If you are using an existing database, preserve its actual path rather than creating a new empty database.
+
+### 3. Set up the backend
+
+```bash
+cd backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+On macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run database migrations:
+
+```bash
+alembic upgrade head
+```
+
+Start FastAPI:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Backend:
+
+- API: http://127.0.0.1:8000
+- Interactive API documentation: http://127.0.0.1:8000/docs
+
+The application seeds missing bundled restaurant and dish records at startup without overwriting existing administrative changes.
+
+### 4. Set up the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open:
+
+**http://localhost:3000**
+
+The frontend forwards `/api/*` requests to the backend using `API_URL`, which defaults to `http://127.0.0.1:8000`.
+
+---
+
+## 🔌 API Overview
+
+User endpoints require:
+
+```http
+Authorization: Bearer <JWT>
+```
+
+Registration and login are public.
+
+| Module | Endpoint | Description |
+|---|---|---|
+| Auth | `POST /api/auth/register` | Register a user |
+| Auth | `POST /api/auth/login` | Authenticate a user |
+| Auth | `POST /api/auth/logout` | Revoke the current token |
+| Profile | `GET/PUT /api/profile` | Read and update preferences |
+| Addresses | `GET/POST /api/addresses` | List and create addresses |
+| Addresses | `PUT/DELETE /api/addresses/{id}` | Update and delete addresses |
+| Restaurants | `GET /api/restaurants` | Discover restaurants |
+| Menu | `GET /api/restaurants/{id}/menu` | Retrieve restaurant menus |
+| Dishes | `GET /api/dishes` | Search dishes |
+| Cart | `GET /api/cart` | Retrieve cart |
+| Cart | `PUT /api/cart/items` | Update cart items |
+| Orders | `POST /api/orders/preview` | Preview an order |
+| Orders | `POST /api/orders` | Place a confirmed order |
+| Orders | `GET /api/orders` | Retrieve order history |
+| Orders | `GET /api/orders/{id}` | Track an order |
+| Orders | `POST /api/orders/{id}/cancel` | Cancel an eligible order |
+| Genie | `POST /api/genie/chat` | AI chat with SSE events |
+| Genie | `GET /api/genie/conversations` | Retrieve saved conversations |
+| Admin | `/api/admin/*` | Administrator-only operations |
+
+For the complete interactive API schema, visit `/docs` while the backend is running.
+
+---
+
+## 🧠 Gemini AI Configuration
+
+Twiggy Genie uses the Gemini API for natural-language interactions and function calling.
+
+1. Visit [Google AI Studio](https://aistudio.google.com/apikey).
+2. Create an API key.
+3. Add it to your `.env` file:
+
+```env
+GEMINI_API_KEY=your-gemini-api-key
+AI_MODEL=gemini-2.5-flash
+```
+
+Genie uses Gemini's function-calling capabilities to interact with the commerce operations exposed through the MCP integration.
+
+Without a valid API key, the core application can still operate, but AI chat requires a configured provider.
+
+---
+
+## 🔗 Model Context Protocol (MCP)
+
+Twiggy Genie exposes an authenticated MCP endpoint:
+
+```text
+http://localhost:8000/mcp
+```
+
+The MCP server exposes eight tools for food discovery and commerce workflows.
+
+Supported capabilities include:
+
+- Restaurant discovery.
+- Menu retrieval.
+- Dish search.
+- Cart operations.
+- Order preview and placement.
+- Order tracking.
+- Order cancellation.
+
+MCP requests use the same JWT authentication as the REST API.
+
+See [docs/MCP_SETUP.md](docs/MCP_SETUP.md) for client configuration and integration instructions.
+
+---
+
+## 🔐 Admin Provisioning
+
+Administrator access must be explicitly provisioned.
+
+Configure:
+
+```env
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your-strong-admin-password
+```
+
+Run the provisioning script:
+
+```bash
+cd backend
+python scripts/create_admin.py
+```
+
+The script creates or promotes the specified account and resets its password.
+
+Admin APIs require the administrator role. Keep admin credentials private and never commit them to the repository.
+
+---
+
+## 🐳 Docker Compose
+
+Twiggy Genie also includes a Docker Compose configuration with a PostgreSQL service.
+
+This is an optional deployment path; it is separate from the default SQLite local-development setup.
+
+Configure the PostgreSQL environment variables in `.env`, including:
+
+```env
+POSTGRES_PASSWORD=your-strong-postgres-password
+DATABASE_URL=postgresql+psycopg://twiggy:your-strong-postgres-password@localhost:5432/twiggy
+JWT_SECRET=your-strong-random-secret
+```
+
+Run from the repository root:
+
+```bash
+docker compose up --build
+```
+
+Services:
+
+| Service | Local URL |
+|---|---|
+| Web application | http://localhost:3000 |
+| FastAPI backend | http://localhost:8000 |
+| API documentation | http://localhost:8000/docs |
+
+PostgreSQL data is stored in the `twiggy_postgres` named volume. The backend container runs Alembic migrations before starting FastAPI.
+
+---
+
+## 🧪 Testing
+
+Run the backend test suite:
+
+```bash
+cd backend
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+Build the frontend:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+The project includes tests covering commerce rules, authentication, API isolation, MCP workflows, and Genie confirmation gating.
+
+Live Gemini tests require a valid API key and network access. PostgreSQL and Docker integration should be validated in the target environment.
+
+---
+
+## ⚙️ Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | SQLAlchemy database connection |
+| `JWT_SECRET` | JWT signing secret |
+| `GEMINI_API_KEY` | Google Gemini API key |
+| `AI_MODEL` | Gemini model identifier |
+| `MCP_PUBLIC_URL` | MCP endpoint used by Genie |
+| `API_URL` | Backend URL used by the frontend |
+| `ADMIN_EMAIL` | Administrator account email |
+| `ADMIN_PASSWORD` | Administrator account password |
+| `POSTGRES_PASSWORD` | PostgreSQL password for Docker deployment |
+| `ORDER_CONFIRMATION_TTL_SECONDS` | Order-preview expiry duration |
+| `SIMULATOR_INTERVAL_SECONDS` | Simulated delivery progression interval |
+| `DELIVERY_AVERAGE_SPEED_KMPH` | Delivery ETA simulator assumption |
+| `ENABLE_EVAL_TOKEN` | Enables the evaluation-token helper; disabled by default |
+
+---
+
+## 📸 Food Photography
+
+Dish and cuisine cards use remote Unsplash food photographs through a centralized image mapping module:
+
+```text
+frontend/lib/images.ts
+```
+
+Images include descriptive alternative text, lazy loading, and fallback handling.
+
+Image sources and photographer credits are documented in:
+
+[docs/IMAGE_ATTRIBUTION.md](docs/IMAGE_ATTRIBUTION.md)
+
+These images are illustrative. Restaurant records are synthetic demonstration data and do not represent verified photographs of actual restaurant establishments.
+
+---
+
+## ⚠️ Limitations
+
+Twiggy Genie is a functional demonstration platform, not a live commercial food-delivery network.
+
+- Restaurant and dish records are bundled synthetic demonstration data.
+- Dietary and allergen checks cannot guarantee the absence of cross-contamination.
+- Real payment gateway processing is not implemented.
+- Live restaurant inventory synchronization is not implemented.
+- Delivery progression is simulated and is not connected to a courier provider.
+- Production deployment requires environment-specific security, database, and integration validation.
+- Food photography relies on remote CDN availability.
+
+---
+
+## 🌱 Future Scope
+
+Potential extensions include:
+
+- Real payment gateway integration.
+- Live restaurant inventory and availability synchronization.
+- Courier partner integration and GPS-based tracking.
+- Restaurant onboarding and self-service management.
+- More advanced recommendation and personalization models.
+- Production-grade monitoring and observability.
+
+---
+
+## 👩‍💻 Project
+
+**Twiggy Genie — An MCP-powered AI food-ordering agent that turns natural-language requests into secure, personalized food-ordering workflows.**
+
+Built with a focus on AI-agent interoperability, server-side business-rule enforcement, and practical conversational commerce.
+
+---
+
+*Turning conversations into smarter food experiences.*

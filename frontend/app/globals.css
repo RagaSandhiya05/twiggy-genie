@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+    --color-cream: #FFF9F2;
+    --color-ink: #202124;
+    --color-flame: #FF6B35;
+    --color-line: #EFE8E0;
+    --color-muted: #6b6b6b;
+}
+
+body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+}
+
+.field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.btn {
+    background: var(--color-ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-weight: 700;
+}
+
+.btn:hover {
+    background: #000;
+}
+
+.btn:disabled {
+    opacity: .4;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-flame);
+    outline-offset: 2px;
+}
+
+.ticket {
+    background: #fff;
+    -webkit-mask: radial-gradient(7px at 50% 100%, #0000 98%, #000) 50% / 22px 100%;
+    mask: radial-gradient(7px at 50% 100%, #0000 98%, #000) 50% / 22px 100%;
+}

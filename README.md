@@ -597,4 +597,12 @@ Built with a focus on AI-agent interoperability, server-side business-rule enfor
 
 ---
 
-*Turning conversations into smarter food experiences.*
+<p align = center>
+<b><i>Turning conversations into smarter food experiences.</b></i>
+</p>
+
+---
+
+Twiggy Genie was developed as part of the [India AI Open Hackathon](https://indiaaiopen.acciojob.com/aiopen/), an opportunity to explore innovative applications of Artificial Intelligence and build practical AI-powered solutions.
+
+---

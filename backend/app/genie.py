@@ -20,7 +20,7 @@ from .main import current, engine, session
 
 
 MCP_URL = os.getenv("MCP_PUBLIC_URL", "http://127.0.0.1:8000/mcp")
-MODEL = os.getenv("AI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("AI_MODEL", "gemini-3.5-flash-lite")
 
 SYSTEM = """You are Genie, Twiggy's food ordering assistant. Use tools for every fact about food, carts and orders.
 Ask one short question only if essential information is missing. Pass a spoken budget as max_dish_price and max_total.

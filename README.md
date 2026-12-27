@@ -260,7 +260,7 @@ JWT_SECRET=your-strong-random-secret
 DATABASE_URL=sqlite:///twiggy.db
 
 GEMINI_API_KEY=your-gemini-api-key
-AI_MODEL=gemini-2.5-flash
+AI_MODEL=gemini-3.5-flash-lite
 
 MCP_PUBLIC_URL=http://127.0.0.1:8000/mcp
 API_URL=http://127.0.0.1:8000
@@ -408,7 +408,7 @@ Twiggy Genie uses the Gemini API for natural-language interactions and function 
 
 ```env
 GEMINI_API_KEY=your-gemini-api-key
-AI_MODEL=gemini-2.5-flash
+AI_MODEL=gemini-3.5-flash-lite
 ```
 
 Genie uses Gemini's function-calling capabilities to interact with the commerce operations exposed through the MCP integration.

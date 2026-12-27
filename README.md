@@ -30,6 +30,7 @@ Its key differentiator is that critical commerce rules are enforced by the backe
   - [🛠️ Admin Management](#️-admin-management)
   - [🎨 Web Application](#-web-application)
 - [🏗️ Architecture](#️-architecture)
+- [📸 Application Screenshots](#-application-screenshots)
 - [📁 Project Structure](#-project-structure)
 - [🚀 Getting Started](#-getting-started)
   - [Prerequisites](#prerequisites)
@@ -129,6 +130,127 @@ Its key differentiator is that critical commerce rules are enforced by the backe
 | Frontend Styling | CSS, Tailwind-based utility classes |
 | Deployment | Docker, Docker Compose |
 | Testing | Pytest |
+
+
+---
+
+
+## 📸 Application Screenshots
+
+### 1. Onboarding & Account Creation
+
+<em>Split-screen sign-up experience capturing user preferences—city, diet, allergies, and default budget—alongside the Twiggy Genie value proposition.</em>  
+
+
+<p align = center>
+  <img width="1917" height="866" alt="Screenshot 2026-12-27 130224" src="https://github.com/user-attachments/assets/4dc416e8-9be0-4f23-a681-5a8f17aa4855" />
+</p>
+
+---
+
+  
+### 2. AI Craving Assistant (Genie)
+
+<em>Conversational meal-discovery interface with quick prompt chips, a live cart sidebar, and natural-language ordering support.</em>
+
+
+<p align = center>
+  <img width="1917" height="866" alt="Screenshot 2026-12-27 130539" src="https://github.com/user-attachments/assets/900f9924-852a-44f6-8874-69c6dffa6d9a" />
+</p>
+
+---
+
+
+### 3. Restaurant Discovery & Filtering
+
+<em>Catalog view featuring cuisine tags, ratings, delivery estimates, price tiers, and filters for sorting restaurants.</em>
+
+
+<p align = center>
+  <img width="1407" height="607" alt="Screenshot 2026-12-27 130704" src="https://github.com/user-attachments/assets/4d0b7042-5881-4a5a-a077-11e774d84f26" />
+</p>
+
+---
+
+### 4. Restaurant Menu View
+
+<em>Itemized menu layout displaying dish imagery, dietary tags, ratings, prep/delivery times, allergen notes, and cart actions.</em>
+
+
+<p align = center>
+  <img width="1405" height="793" alt="Screenshot 2026-12-27 132029" src="https://github.com/user-attachments/assets/8d0375c6-7559-4356-ab49-53ff23fe377a" />
+</p>
+
+---
+
+
+### 5. Menu Variations & Combos
+
+<em>Extended menu catalog showcasing combo meals, regional specials, ratings, and allergen transparency.</em>
+
+
+<p align = center>
+  <img width="1402" height="868" alt="Screenshot 2026-12-27 132125" src="https://github.com/user-attachments/assets/6ccd4fa2-b493-45aa-8746-6a911966eeb3" />
+</p>
+
+---
+
+### 6. Cart Summary & Pricing Breakdown
+
+<em>Slide/card cart view calculating subtotal, delivery fee, taxes, total payable amount, and order preview trigger.</em>
+
+
+<p align = center>
+  <img width="497" height="517" alt="Screenshot 2026-12-27 132227" src="https://github.com/user-attachments/assets/df5a193e-be23-4b20-a2fd-e7beb76d4771" />
+</p>
+
+---
+
+
+### 7. Conversational Order Preview & Confirmation
+
+<em>Assistant-guided checkout flow summarizing cart totals, requiring explicit confirmation, and returning a generated order ID.</em>
+
+
+<p align = center>
+  <img width="1516" height="805" alt="Screenshot 2026-12-27 132424" src="https://github.com/user-attachments/assets/bf865e2a-34bd-4b4e-b5c7-654b94b8be75" />
+</p>
+
+---
+
+
+### 8. Order History
+
+<em>Chronological list of past and active orders with status badges, timestamps, item counts, and quick tracking links.</em>
+
+
+<p align = center>
+  <img width="925" height="613" alt="Screenshot 2026-12-27 132456" src="https://github.com/user-attachments/assets/5da0be3c-d77d-4879-a3a0-6601cf5c0df4" />
+</p>
+
+---
+
+### 9. Live Order Tracking
+
+<em>Milestone timeline tracking an order from placement through acceptance, preparation, dispatch, and delivery.</em>
+
+
+<p align = center>
+  <img width="772" height="747" alt="Screenshot 2026-12-27 132543" src="https://github.com/user-attachments/assets/75038866-4acb-45e2-bd3f-414176ccd670" />
+</p>
+
+---
+
+
+### 10. Development Environment & Server Execution
+
+
+<em>Terminal output showing the Next.js 15 frontend running locally with route compilation and API/page request logs.</em>
+
+<p align = center>
+  <img width="880" height="807" alt="Screenshot 2026-12-27 132757" src="https://github.com/user-attachments/assets/01103eb3-b48e-498b-b04b-dac22ff09b6b" />
+</p>
+
 
 ---
 
@@ -235,7 +357,7 @@ SQLite is sufficient for local development. PostgreSQL is available through the 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/twiggy-genie.git
+git clone https://github.com/RagaSandhiya05/twiggy-genie.git
 cd twiggy-genie
 ```
 

@@ -12,7 +12,7 @@ Set the following variables in the backend environment:
 
 ```env
 GEMINI_API_KEY=your-gemini-api-key
-AI_MODEL=gemini-2.5-flash
+AI_MODEL=gemini-3.5-flash-lite
 ```
 
 **2. Enable the evaluation endpoint**
